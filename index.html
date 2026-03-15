@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to my website</title>
+
+    <style>
+        body{
+            background-color: pink;
+            font-family: Arial;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1{
+            margin-top: 50px;
+        }
+
+        /* heart style */
+        .heart{
+            position: fixed;
+            bottom: -20px;
+            color: red;
+            font-size: 20px;
+            animation: floatUp 6s linear forwards;
+        }
+
+        /* floating animation */
+        @keyframes floatUp{
+            0%{
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100%{
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h1><bold>Hi loveeeee, i misss you💔💔💔</bold></h1>
+<p>I have a message para smo hehehehe</p>
+<p>Click the highlited message below to open the message</p>
+
+<a href="Header.html" target="_self">CLICK ME</a>
+
+<script>
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
+    

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>About Me</title>
+
+<style>
+
+body{
+    background-image: url("background pic.jpg"); /* your background picture */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    text-align: center;
+    font-family: Arial;
+    color: white;
+}
+
+/* floating picture style */
+.floatpic{
+    position: fixed;
+    bottom: -100px;
+    width: 80px;
+    animation: floatUp linear forwards;
+}
+
+/* floating animation */
+@keyframes floatUp{
+    0%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+    100%{
+        transform: translateY(-120vh);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>All about me</h2>
+
+<a href="aboutme.html" target="_self">Back sa front page</a>
+
+<p>My message</p>
+
+<p>Hi loveeeeeeeeeeee, I missss youuu💔💔💔💔.</p>
+<p>I just wanted to let you know that I lovee and adore you very much.</p>
+<p>Thank youu for loving me and never failing to make me feel loved.</p>
+<p>I know you have a lot on your plate right now, but always remember that no matter what happens I'll always be here supporting you every step of the way.</p>
+<p>I LOVEE YOU SO MUCHH LOVEEE AND I ALWAYS WILL💖</p>
+<p>I hope ma achieve mo tanan nga dreams mo and plans mo. You deserve the world love and I'll do everything I can to give that to you.</p>
+<p>Anways amo lng na EHEHEHEHHE. I LOVEEEEE YOUUUUUUUU SOO MUCHHHH PINGGGG💖. GOODLUCK SA MGA ULUBRAHON MO😘💋</p>
+
+<script>
+
+/* list of pictures that will float */
+const images = [
+"pic1.jpg",
+"pic2.jpg",
+"pic3.jpg",
+"pic4.jpg"
+];
+
+function createFloatingPic(){
+
+const img = document.createElement("img");
+
+img.src = images[Math.floor(Math.random()*images.length)];
+
+img.classList.add("floatpic");
+
+/* random position */
+img.style.left = Math.random()*100 + "vw";
+
+/* random size */
+img.style.width = Math.random()*60 + 40 + "px";
+
+/* random speed */
+img.style.animationDuration = Math.random()*5 + 5 + "s";
+
+document.body.appendChild(img);
+
+/* remove picture after animation */
+setTimeout(()=>{
+img.remove();
+},10000);
+
+}
+
+/* create floating picture every second */
+setInterval(createFloatingPic,800);
+
+</script>
+
+</body>
+</html>
